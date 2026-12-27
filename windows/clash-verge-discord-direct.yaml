@@ -1,0 +1,25 @@
+# Вставь этот блок в Clash Verge Rev -> Profiles -> правый клик по Global Merge Profile -> Edit File
+# (чтобы Discord и YouTube шли напрямую через локальный zapret с пингом 25-42 мс, а весь остальной трафик остался в VPN)
+
+prepend-rules:
+  - PROCESS-NAME,Discord.exe,DIRECT
+  - PROCESS-NAME,Vesktop.exe,DIRECT
+  - PROCESS-NAME,Update.exe,DIRECT
+  - DOMAIN-SUFFIX,discord.com,DIRECT
+  - DOMAIN-SUFFIX,discord.gg,DIRECT
+  - DOMAIN-SUFFIX,discord.media,DIRECT
+  - DOMAIN-SUFFIX,discordapp.com,DIRECT
+  - DOMAIN-SUFFIX,discordapp.net,DIRECT
+  - DOMAIN-SUFFIX,discordcdn.com,DIRECT
+  - DOMAIN-SUFFIX,discord.co,DIRECT
+  - DOMAIN-SUFFIX,discordstatus.com,DIRECT
+  - DOMAIN-SUFFIX,dis.gd,DIRECT
+  - IP-CIDR,66.22.192.0/18,DIRECT,no-resolve
+  - IP-CIDR,162.159.128.0/20,DIRECT,no-resolve
+  # Раскомментируй строки ниже, если YouTube тоже пробился через zapret:
+  # - DOMAIN-SUFFIX,youtube.com,DIRECT
+  # - DOMAIN-SUFFIX,googlevideo.com,DIRECT
+  # - DOMAIN-SUFFIX,ytimg.com,DIRECT
+  # - DOMAIN-SUFFIX,youtu.be,DIRECT
+  # - DOMAIN-SUFFIX,yt3.ggpht.com,DIRECT
+  # - DOMAIN-SUFFIX,youtubei.googleapis.com,DIRECT
